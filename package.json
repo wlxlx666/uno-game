@@ -1,0 +1,14 @@
+{
+  "name": "uno-lan",
+  "version": "1.0.0",
+  "private": true,
+  "description": "局域网 UNO 联机游戏",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js --open",
+    "serve": "node server.js"
+  },
+  "dependencies": {
+    "ws": "^8.23.2"
+  }
+}

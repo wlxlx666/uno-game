@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b3328" />
+  <title>UNO 联机</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <section class="screen" id="screen-home">
+    <div class="bg-cards" id="bg-cards" aria-hidden="true"></div>
+    <div class="home-card">
+      <div class="logo">
+        <span class="logo-oval">UNO</span>
+        <span class="logo-sub">局域网联机</span>
+      </div>
+      <label class="field">
+        <span>昵称</span>
+        <input id="input-name" type="text" maxlength="12" placeholder="输入你的昵称" autocomplete="off" />
+      </label>
+      <button class="btn primary block" id="btn-create">创建房间</button>
+      <div class="divider"><span>或者加入朋友的房间</span></div>
+      <div class="join-row">
+        <input id="input-code" type="text" maxlength="4" placeholder="房间码" autocomplete="off" autocapitalize="characters" />
+        <button class="btn" id="btn-join">加入</button>
+      </div>
+      <a class="demo-link" id="link-demo" href="/demo.html">先看看特效展示 →</a>
+    </div>
+  </section>
+
+  <section class="screen hidden" id="screen-lobby">
+    <div class="lobby-card">
+      <header class="lobby-head">
+        <div>
+          <div class="label">房间码</div>
+          <div class="room-code" id="lobby-code">----</div>
+          <div class="lan-hint hidden" id="lan-hint"></div>
+        </div>
+        <button class="btn ghost small" id="btn-copy">复制邀请链接</button>
+      </header>
+      <div class="lobby-body">
+        <div class="panel">
+          <h3>玩家 <span class="count" id="lobby-count"></span></h3>
+          <ul class="player-list" id="lobby-players"></ul>
+        </div>
+        <div class="panel">
+          <h3>规则</h3>
+          <label class="switch"><input type="checkbox" id="rule-stack" /><span>叠牌：+2 / +4 可以叠加</span></label>
+          <label class="switch"><input type="checkbox" id="rule-jump" /><span>抢出：手上有完全相同的牌可抢先出</span></label>
+          <label class="switch"><input type="checkbox" id="rule-seven" /><span>7 换手、0 全场轮转</span></label>
+          <p class="hint" id="rule-hint"></p>
+        </div>
+        <div class="panel">
+          <h3>排行榜</h3>
+          <div id="lobby-board"></div>
+        </div>
+      </div>
+      <footer class="lobby-foot">
+        <button class="btn ghost" id="btn-leave-lobby">离开房间</button>
+        <button class="btn primary" id="btn-start">开始游戏</button>
+      </footer>
+    </div>
+  </section>
+
+  <section class="screen hidden" id="screen-game">
+    <div class="game-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <span class="chip" id="game-room">房间 ----</span>
+          <span class="chip" id="game-round"></span>
+        </div>
+        <div class="topbar-right">
+          <button class="btn ghost small" id="btn-board">排行榜</button>
+          <button class="btn ghost small" id="btn-chat">聊天<span class="dot hidden" id="chat-dot"></span></button>
+          <button class="btn ghost small" id="btn-leave-game">离开</button>
+        </div>
+      </header>
+      <div class="table">
+        <div class="opponents" id="opponents"></div>
+        <div class="center">
+          <div class="pile" id="pile-draw" role="button" aria-label="摸牌">
+            <span class="stack-card s2"></span>
+            <span class="stack-card s1"></span>
+            <div class="card back"><span class="card-face"><span class="back-oval">UNO</span><span class="sheen"></span></span></div>
+            <span class="count" id="draw-count">0</span>
+          </div>
+          <div class="pile-wrap">
+            <div class="pile" id="pile-discard"></div>
+            <span class="stack-badge hidden" id="stack-badge"></span>
+          </div>
+          <div class="info">
+            <div class="info-row color-row"><span class="color-dot" id="color-dot"></span><span id="color-name">-</span></div>
+            <div class="info-row dir-row" id="dir-row">
+              <span class="dir-badge" id="dir-badge">
+                <svg viewBox="0 0 48 48" aria-hidden="true">
+                  <path d="M30.2 7.1 A18 18 0 1 1 17.8 7.1" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" />
+                  <path d="M22.6 5.2 L16.9 12.2 L13.8 3.6 Z" fill="currentColor" />
+                </svg>
+              </span>
+              <span id="dir-text">顺时针</span>
+            </div>
+            <div class="info-row warn hidden" id="pending-row"></div>
+          </div>
+        </div>
+        <div class="status" id="status"></div>
+        <div class="actions">
+          <button class="btn" id="btn-draw">摸牌</button>
+          <button class="btn" id="btn-pass">不出</button>
+          <button class="btn warn" id="btn-uno">UNO!</button>
+        </div>
+        <div class="hand" id="hand"></div>
+      </div>
+    </div>
+    <aside class="chat" id="chat">
+      <div class="chat-head">
+        <span>聊天</span>
+        <button class="btn ghost small" id="btn-chat-close">收起</button>
+      </div>
+      <div class="chat-log" id="chat-log"></div>
+      <div class="emoji-row" id="emoji-row"></div>
+      <form class="chat-form" id="chat-form">
+        <input id="chat-input" type="text" maxlength="200" placeholder="说点什么…" autocomplete="off" />
+        <button class="btn small" type="submit">发送</button>
+      </form>
+    </aside>
+  </section>
+
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+  <div id="fx-layer" aria-hidden="true"></div>
+  <div id="modal-root"></div>
+  <div id="toasts"></div>
+  <div id="conn" class="hidden"><span class="spinner"></span>连接断开，正在重连…</div>
+  <script src="/fx.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
